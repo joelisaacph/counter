@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Counter</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Modern gradient background instead of an image */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-width: 300px;
+        }
+
+        h1 {
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+            color: #555;
+        }
+
+        #value {
+            font-size: 8rem;
+            font-weight: bold;
+            display: block;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            background: #fff;
+            border: 2px solid #ddd;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 12px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #f8f8f8;
+            border-color: #bbb;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Logic-based colors for icons */
+        .icon-dec { color: #e74c3c; font-size: 1.2rem; }
+        .icon-res { color: #7f8c8d; font-size: 1.2rem; }
+        .icon-inc { color: #27ae60; font-size: 1.2rem; }
+
+        /* Color styling based on value */
+        .positive { color: #27ae60; }
+        .negative { color: #e74c3c; }
+        .neutral { color: #222; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Counter</h1>
+        <span id="value" class="neutral">0</span>
+        
+        <div class="button-container">
+            <button id="decrease">
+                <span class="icon-dec">●</span> Decrease
+            </button>
+            <button id="reset">
+                <span class="icon-res">⟲</span> Reset
+            </button>
+            <button id="increase">
+                <span class="icon-inc">●</span> Increase
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const valueDisplay = document.getElementById('value');
+        let count = 0;
+
+        // Function to update the color based on the value
+        function updateColor() {
+            if (count > 0) {
+                valueDisplay.className = 'positive';
+            } else if (count < 0) {
+                valueDisplay.className = 'negative';
+            } else {
+                valueDisplay.className = 'neutral';
+            }
+        }
+
+        // Decrease functionality
+        document.getElementById('decrease').onclick = () => {
+            count--;
+            valueDisplay.textContent = count;
+            updateColor();
+        };
+
+        // Increase functionality
+        document.getElementById('increase').onclick = () => {
+            count++;
+            valueDisplay.textContent = count;
+            updateColor();
+        };
+
+        // Reset functionality
+        document.getElementById('reset').onclick = () => {
+            count = 0;
+            valueDisplay.textContent = count;
+            updateColor();
+        };
+    </script>
+</body>
+</html>
